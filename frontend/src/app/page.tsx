@@ -29,10 +29,10 @@ export default function Home() {
         <p data-testid="demo-status">{demoStatus}</p>
         <button
           data-testid="demo-button"
-          onClick={() => setDemoStatus('Clicked!')}
+          onClick={() => setDemoStatus(prev => prev === 'Clicked!' ? 'Not Clicked' : 'Clicked!')}
           style={{ padding: '10px 20px', cursor: 'pointer' }}
         >
-          Click me
+          {demoStatus === 'Clicked!' ? 'Reset' : 'Click me'}
         </button>
       </div>
     </div>
